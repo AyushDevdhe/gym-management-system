@@ -1,0 +1,26 @@
+# Enable CORS for API endpoints
+<IfModule mod_headers.c>
+    <FilesMatch "^(api|/api).*\.php$">
+        Header set Access-Control-Allow-Origin "*"
+        Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+        Header set Access-Control-Allow-Headers "Content-Type"
+    </FilesMatch>
+
+    # Handle CORS preflight requests
+    SetEnvIf Request_Method OPTIONS CORS=true
+    Header always set Access-Control-Allow-Origin "*" env=CORS
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS" env=CORS
+    Header always set Access-Control-Allow-Headers "Content-Type" env=CORS
+    Header always set Access-Control-Max-Age "1728000" env=CORS
+</IfModule>
+
+# Disable directory listing
+Options -Indexes
+
+# Set default PHP handler (for XAMPP)
+<IfModule mod_php.c>
+    AddType application/x-httpd-php .php
+</IfModule>
+
+# Handle 404 errors
+ErrorDocument 404 /index.html 

@@ -1,0 +1,29 @@
+# Node modules and dependencies
+node_modules/
+
+# Composer dependencies
+/vendor/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE and editor folders
+.vscode/
+.idea/
+
+# Environment and config files
+config.php
+setup_database.php
+*.env
+
+# Log files
+*.log
+
+# XAMPP and system files
+phpmyadmin_sync.php
+setup_sync.php
+
+# Other sensitive or temporary files
+*.bak
+*.tmp

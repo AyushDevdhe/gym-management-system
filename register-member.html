@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Registration - Gladiators Gym</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <script src="database.js"></script>
+  <style>
+    :root {
+      --primary: #FF8C00;
+      --primary-light: #FFA333;
+      --primary-dark: #E67A00;
+      --dark-bg: #121212;
+      --card-bg: rgba(30, 30, 30, 0.85);
+      --text-light: #f5f5f5;
+      --text-muted: #b0b0b0;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background-color: var(--dark-bg);
+      color: var(--text-light);
+      font-family: "Montserrat", sans-serif;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://wallpapercave.com/wp/wp6700622.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    /* Header & Navigation */
+    header {
+      background-color: rgba(0, 0, 0, 0.7);
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+    
+    .logo i {
+      margin-right: 10px;
+      font-size: 1.8rem;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+      padding: 0.5rem 0;
+    }
+    
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    
+    .nav-links a::after {
+      content: '';
+      display: block;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.3s;
+      margin-top: 3px;
+    }
+    
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    
+    /* Main content */
+    .main-content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 3rem 1rem;
+    }
+    
+    .registration-container {
+      background: var(--card-bg);
+      border-radius: 10px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      width: 100%;
+      max-width: 800px;
+      padding: 2.5rem;
+    }
+    
+    .form-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .form-header h1 {
+      color: var(--primary);
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+    
+    .form-header p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+    
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+    
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="tel"],
+    .form-group input[type="date"],
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      background-color: rgba(20, 20, 20, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 5px;
+      color: var(--text-light);
+      font-family: "Montserrat", sans-serif;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(255, 140, 0, 0.2);
+    }
+    
+    .radio-group {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 0.5rem;
+    }
+    
+    .radio-option {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+    
+    .radio-option input[type="radio"] {
+      margin-right: 8px;
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+    
+    .membership-options {
+      margin-top: 1rem;
+      padding: 1.5rem;
+      background-color: rgba(40, 40, 40, 0.5);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .membership-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      margin-bottom: 0.5rem;
+      background-color: rgba(50, 50, 50, 0.5);
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .membership-option:hover {
+      background-color: rgba(255, 140, 0, 0.15);
+    }
+    
+    .membership-option.selected {
+      background-color: rgba(255, 140, 0, 0.25);
+      border: 1px solid var(--primary);
+    }
+    
+    .membership-option-details {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .membership-name {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+    
+    .membership-description {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    
+    .membership-price {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    
+    .fee-summary {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background-color: rgba(40, 40, 40, 0.5);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .fee-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 2px solid rgba(255, 140, 0, 0.3);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    
+    .total-row .fee-label {
+      color: var(--primary);
+    }
+    
+    .submit-button {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 2rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+    }
+    
+    .submit-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255, 140, 0, 0.5);
+      background: linear-gradient(135deg, var(--primary-light), var(--primary));
+    }
+    
+    .submit-button:active {
+      transform: translateY(1px);
+    }
+    
+    /* Footer */
+    footer {
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 2rem 0;
+      text-align: center;
+    }
+    
+    footer p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    /* Alert messages */
+    .alert {
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      border-radius: 5px;
+      display: none;
+    }
+    
+    .alert-success {
+      background-color: rgba(40, 167, 69, 0.2);
+      border: 1px solid rgba(40, 167, 69, 0.5);
+      color: #2ad250;
+    }
+    
+    .alert-error {
+      background-color: rgba(220, 53, 69, 0.2);
+      border: 1px solid rgba(220, 53, 69, 0.5);
+      color: #ff6b6b;
+    }
+    
+    /* Responsive styles */
+    @media (max-width: 768px) {
+      .registration-container {
+        padding: 1.5rem;
+      }
+      
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .nav-container {
+        padding: 1rem;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      .nav-links {
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="homepage.html" class="logo">
+        <i class="fas fa-dumbbell"></i>
+        Gladiators Gym
+      </a>
+      <div class="nav-links">
+        <a href="homepage.html">Home</a>
+        <a href="trainers.html">Trainers</a>
+        <a href="equipment.html">Equipment</a>
+        <a href="schedules.html">Schedules</a>
+        <a href="loginPage.html">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <div class="registration-container">
+      <div class="form-header">
+        <h1>Member Registration</h1>
+        <p>Add a new member to the gym database</p>
+        <div id="memberCounter" style="margin-top: 15px; background: rgba(255, 140, 0, 0.2); padding: 8px 15px; border-radius: 5px; display: inline-block;">
+          <i class="fas fa-users" style="color: var(--primary); margin-right: 10px;"></i>
+          <span>Total Members: <strong id="totalMembersCount">0</strong></span>
+        </div>
+      </div>
+      
+      <div class="alert alert-success" id="successAlert">
+        Member added successfully to the database!
+      </div>
+      
+      <div class="alert alert-error" id="errorAlert">
+        Something went wrong. Please check the information and try again.
+      </div>
+      
+      <form id="registrationForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" name="firstName" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" name="lastName" required>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>Gender</label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="gender" value="Male" required checked>
+              Male
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="gender" value="Female">
+              Female
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="gender" value="Other">
+              Other
+            </label>
+          </div>
+        </div>
+        
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" required>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="address">Address</label>
+          <textarea id="address" name="address" rows="3" required></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label>Select Membership Type</label>
+          <div class="membership-options">
+            <div class="membership-option" data-type="Standard" data-price="1500" onclick="selectMembership(this)">
+              <div class="membership-option-details">
+                <span class="membership-name">Standard</span>
+                <span class="membership-description">Basic gym access with standard equipment</span>
+              </div>
+              <span class="membership-price">₹1,500/month</span>
+            </div>
+            
+            <div class="membership-option" data-type="Premium" data-price="2500" onclick="selectMembership(this)">
+              <div class="membership-option-details">
+                <span class="membership-name">Premium</span>
+                <span class="membership-description">Full access with personal trainer sessions</span>
+              </div>
+              <span class="membership-price">₹2,500/month</span>
+            </div>
+            
+            <div class="membership-option" data-type="Elite" data-price="3500" onclick="selectMembership(this)">
+              <div class="membership-option-details">
+                <span class="membership-name">Elite</span>
+                <span class="membership-description">VIP access with nutrition plan and personal training</span>
+              </div>
+              <span class="membership-price">₹3,500/month</span>
+            </div>
+          </div>
+          <input type="hidden" id="membershipType" name="membershipType" value="">
+        </div>
+        
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="membershipDuration">Membership Duration (months)</label>
+            <select id="membershipDuration" name="membershipDuration" required onchange="calculateFees()">
+              <option value="1">1 Month</option>
+              <option value="3">3 Months</option>
+              <option value="6">6 Months</option>
+              <option value="12">12 Months</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="joinDate">Join Date</label>
+            <input type="date" id="joinDate" name="joinDate" required>
+          </div>
+        </div>
+        
+        <div class="fee-summary">
+          <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Fee Summary</h3>
+          
+          <div class="fee-row">
+            <span class="fee-label">Membership Type:</span>
+            <span class="fee-value" id="selectedMembershipDisplay">Not selected</span>
+          </div>
+          
+          <div class="fee-row">
+            <span class="fee-label">Duration:</span>
+            <span class="fee-value" id="durationDisplay">1 Month</span>
+          </div>
+          
+          <div class="fee-row">
+            <span class="fee-label">Monthly Rate:</span>
+            <span class="fee-value" id="monthlyRateDisplay">₹0</span>
+          </div>
+          
+          <div class="fee-row">
+            <span class="fee-label">Registration Fee:</span>
+            <span class="fee-value">₹500</span>
+          </div>
+          
+          <div class="total-row">
+            <span class="fee-label">Total Amount:</span>
+            <span class="fee-value" id="totalAmountDisplay">₹500</span>
+          </div>
+          <input type="hidden" id="totalAmount" name="totalAmount" value="500">
+        </div>
+        
+        <button type="submit" class="submit-button">Add Member to Database</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Gladiators Gym. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Set default date to today
+    document.getElementById('joinDate').valueAsDate = new Date();
+    
+    // Update member count
+    function updateMemberCount() {
+      if (typeof GymDB !== 'undefined' && GymDB.collections && GymDB.collections.members) {
+        const members = GymDB.getAll(GymDB.collections.members);
+        document.getElementById('totalMembersCount').textContent = members.length;
+      }
+    }
+    
+    // Call on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      updateMemberCount();
+    });
+    
+    // Membership selection
+    function selectMembership(element) {
+      // Remove selected class from all options
+      document.querySelectorAll('.membership-option').forEach(option => {
+        option.classList.remove('selected');
+      });
+      
+      // Add selected class to clicked option
+      element.classList.add('selected');
+      
+      // Update hidden input with selected membership type
+      const membershipType = element.getAttribute('data-type');
+      document.getElementById('membershipType').value = membershipType;
+      
+      // Update display
+      calculateFees();
+    }
+    
+    // Calculate fees based on selections
+    function calculateFees() {
+      const selectedOption = document.querySelector('.membership-option.selected');
+      
+      if (!selectedOption) {
+        return;
+      }
+      
+      const membershipType = selectedOption.getAttribute('data-type');
+      const monthlyRate = parseInt(selectedOption.getAttribute('data-price'));
+      const duration = parseInt(document.getElementById('membershipDuration').value);
+      const registrationFee = 500;
+      
+      // Calculate total
+      const subtotal = monthlyRate * duration;
+      const total = subtotal + registrationFee;
+      
+      // Update display
+      document.getElementById('selectedMembershipDisplay').textContent = membershipType;
+      document.getElementById('durationDisplay').textContent = duration + (duration === 1 ? ' Month' : ' Months');
+      document.getElementById('monthlyRateDisplay').textContent = '₹' + monthlyRate.toLocaleString();
+      document.getElementById('totalAmountDisplay').textContent = '₹' + total.toLocaleString();
+      
+      // Update hidden input
+      document.getElementById('totalAmount').value = total;
+    }
+    
+    // Form submission
+    document.getElementById('registrationForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      
+      // Validate form
+      if (!document.getElementById('membershipType').value) {
+        document.getElementById('errorAlert').textContent = 'Please select a membership type.';
+        document.getElementById('errorAlert').style.display = 'block';
+        document.getElementById('successAlert').style.display = 'none';
+        return;
+      }
+      
+      // Gather form data
+      const formData = new FormData(this);
+      const member = {};
+      formData.forEach((value, key) => {
+        member[key] = value;
+      });
+      
+      // Add full name and format data for database
+      member.fullName = member.firstName + ' ' + member.lastName;
+      
+      // Calculate expiry date
+      const joinDate = new Date(member.joinDate);
+      const expiryDate = new Date(joinDate);
+      expiryDate.setMonth(expiryDate.getMonth() + parseInt(member.membershipDuration));
+      member.membershipExpiry = expiryDate.toISOString().split('T')[0];
+      member.nextBillingDate = member.membershipExpiry;
+      member.status = 'Active';
+      
+      try {
+        // Insert directly into database using GymDB
+        if (typeof GymDB !== 'undefined' && GymDB.collections && GymDB.collections.members) {
+          // Add to database
+          GymDB.insert(GymDB.collections.members, member);
+          
+          // Update counter
+          updateMemberCount();
+          
+          // Show success message with added details
+          document.getElementById('successAlert').innerHTML = `
+            <strong>Member added successfully!</strong><br>
+            Member ID: ${member.id}<br>
+            Name: ${member.fullName}<br>
+            Membership: ${member.membershipType} (${member.membershipDuration} months)<br>
+            Expiry Date: ${member.membershipExpiry}<br><br>
+            <a href="manageMembers.html" class="view-member-btn" style="display: inline-block; background: var(--primary); color: white; padding: 8px 15px; border-radius: 5px; text-decoration: none; margin-top: 10px;">
+              <i class="fas fa-eye"></i> View in Members List
+            </a>
+          `;
+          document.getElementById('successAlert').style.display = 'block';
+          document.getElementById('errorAlert').style.display = 'none';
+          
+          // Reset form
+          document.getElementById('registrationForm').reset();
+          document.querySelectorAll('.membership-option').forEach(option => {
+            option.classList.remove('selected');
+          });
+          document.getElementById('membershipType').value = '';
+          document.getElementById('joinDate').valueAsDate = new Date();
+          calculateFees();
+          
+          // Scroll to top to show success message
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          // If GymDB is not available, fall back to API
+          fetch('api/members.php', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(member)
+          })
+          .then(response => response.json())
+          .then(data => {
+            if (data.success) {
+              // Show success message
+              document.getElementById('successAlert').style.display = 'block';
+              document.getElementById('errorAlert').style.display = 'none';
+              
+              // Reset form
+              document.getElementById('registrationForm').reset();
+              document.querySelectorAll('.membership-option').forEach(option => {
+                option.classList.remove('selected');
+              });
+              document.getElementById('membershipType').value = '';
+              document.getElementById('joinDate').valueAsDate = new Date();
+              calculateFees();
+              
+              // Scroll to top to show success message
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+              // Show error message
+              document.getElementById('errorAlert').textContent = data.message || 'Registration failed. Please try again.';
+              document.getElementById('errorAlert').style.display = 'block';
+              document.getElementById('successAlert').style.display = 'none';
+            }
+          })
+          .catch(error => {
+            console.error('Error:', error);
+            document.getElementById('errorAlert').textContent = 'Connection error. Please try again later.';
+            document.getElementById('errorAlert').style.display = 'block';
+            document.getElementById('successAlert').style.display = 'none';
+          });
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        document.getElementById('errorAlert').textContent = 'Error adding member to database: ' + error.message;
+        document.getElementById('errorAlert').style.display = 'block';
+        document.getElementById('successAlert').style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html> 

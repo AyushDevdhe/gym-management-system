@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Profile - Gladiators Gym</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <script src="database.js"></script>
+  <script src="js/db-sync.js"></script>
+  <style>
+    :root {
+      --primary: #FF8C00;
+      --primary-light: #FFA333;
+      --primary-dark: #E67A00;
+      --dark-bg: #121212;
+      --card-bg: rgba(30, 30, 30, 0.85);
+      --card-bg-light: rgba(45, 45, 45, 0.85);
+      --text-light: #f5f5f5;
+      --text-muted: #b0b0b0;
+      --border-radius: 12px;
+      --border-radius-sm: 8px;
+      --border-light: 1px solid rgba(255, 255, 255, 0.1);
+      --box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background-color: var(--dark-bg);
+      color: var(--text-light);
+      font-family: "Montserrat", sans-serif;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://wallpapercave.com/wp/wp6700622.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: rgba(0, 0, 0, 0.8);
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      border-bottom: var(--border-light);
+    }
+    
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--primary);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    
+    .logo i {
+      margin-right: 0.5rem;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: 0.3s;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+    
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--primary);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Main content container */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    /* Profile page header */
+    .page-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .page-title {
+      font-size: 3rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+    
+    /* Profile layout */
+    .profile-container {
+      display: grid;
+      grid-template-columns: 1fr 3fr;
+      gap: 2rem;
+    }
+    
+    @media (max-width: 992px) {
+      .profile-container {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* Sidebar styling */
+    .profile-sidebar {
+      background-color: var(--card-bg);
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      padding: 2rem;
+      text-align: center;
+      border: var(--border-light);
+      height: fit-content;
+    }
+    
+    .profile-avatar {
+      width: 180px;
+      height: 180px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      font-weight: 700;
+      color: white;
+      margin: 0 auto 1.5rem;
+      box-shadow: 0 8px 25px rgba(255, 140, 0, 0.3);
+      border: 4px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+    }
+    
+    .profile-avatar::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.2), transparent 50%);
+    }
+    
+    .profile-name {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    
+    .profile-role {
+      display: inline-block;
+      background-color: rgba(255, 140, 0, 0.2);
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+    
+    .profile-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    
+    .stat-item {
+      background-color: var(--card-bg-light);
+      padding: 1rem;
+      border-radius: var(--border-radius-sm);
+      border: var(--border-light);
+    }
+    
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: block;
+    }
+    
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    
+    .profile-actions {
+      margin-top: 2rem;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    
+    .btn-block {
+      display: block;
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255, 140, 0, 0.4);
+      background: linear-gradient(135deg, var(--primary-light), var(--primary));
+    }
+    
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-light);
+      backdrop-filter: blur(5px);
+      border: var(--border-light);
+    }
+    
+    .btn-secondary:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.15);
+    }
+    
+    .btn-danger {
+      background: linear-gradient(135deg, #e53935, #c62828);
+      color: white;
+    }
+    
+    .btn-danger:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, #f44336, #d32f2f);
+    }
+    
+    /* Main content area */
+    .profile-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    
+    .content-card {
+      background-color: var(--card-bg);
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      overflow: hidden;
+      border: var(--border-light);
+      transition: transform 0.3s ease;
+    }
+    
+    .content-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .card-header {
+      padding: 1.5rem 2rem;
+      background-color: rgba(0, 0, 0, 0.2);
+      border-bottom: var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    
+    .card-title i {
+      font-size: 1.2rem;
+    }
+    
+    .card-content {
+      padding: 2rem;
+    }
+    
+    .info-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    .info-item {
+      margin-bottom: 1rem;
+    }
+    
+    .info-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+    
+    .info-value {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    
+    .activity-item {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: var(--border-light);
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    
+    .activity-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    
+    .activity-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(255, 140, 0, 0.2);
+      color: var(--primary);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    
+    .activity-details {
+      flex-grow: 1;
+    }
+    
+    .activity-title {
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+    
+    .activity-time {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    
+    .membership-info {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      background-color: rgba(255, 140, 0, 0.1);
+      border-radius: var(--border-radius-sm);
+      margin-bottom: 1.5rem;
+    }
+    
+    .membership-badge {
+      padding: 1.5rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: var(--border-radius-sm);
+      color: white;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+    }
+    
+    .membership-details {
+      flex-grow: 1;
+    }
+    
+    .membership-details h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+    
+    .membership-details p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .progress-container {
+      margin-top: 1rem;
+    }
+    
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .progress-bar-container {
+      height: 8px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(to right, var(--primary), var(--primary-light));
+      border-radius: 4px;
+      transition: width 0.5s ease;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .profile-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .nav-container {
+        flex-direction: column;
+        padding: 1rem;
+      }
+      
+      .nav-links {
+        margin-top: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+      }
+      
+      .page-title {
+        font-size: 2rem;
+      }
+      
+      .info-group {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* Not logged in state */
+    .not-logged-in {
+      background-color: var(--card-bg);
+      border-radius: var(--border-radius);
+      padding: 4rem 2rem;
+      text-align: center;
+      max-width: 600px;
+      margin: 5rem auto;
+      box-shadow: var(--box-shadow);
+      border: var(--border-light);
+    }
+    
+    .not-logged-in h2 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+    }
+    
+    .not-logged-in p {
+      margin-bottom: 2rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-dumbbell"></i> Gladiators
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="schedules.html">Classes</a>
+        <a href="manageMembers.html">Membership</a>
+        <a href="staff.html">Staff</a>
+        <a href="trainers.html">Trainers</a>
+        <a href="equipment.html">Equipment</a>
+        <a href="database-manager.html">Database</a>
+        <a href="loginPage.html" id="loginLink">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container" id="app-container">
+    <!-- Dynamic content will be loaded here -->
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const appContainer = document.getElementById('app-container');
+      const loginLink = document.getElementById('loginLink');
+      
+      // Try to get user data from localStorage
+      const userDataString = localStorage.getItem('currentUser');
+      
+      if (!userDataString) {
+        // No user logged in, show the not logged in message
+        appContainer.innerHTML = `
+          <div class="not-logged-in">
+            <h2>Not Logged In</h2>
+            <p>Please log in to view and manage your profile information.</p>
+            <div class="profile-actions">
+              <a href="loginPage.html" class="btn btn-primary">Log In</a>
+              <a href="index.html" class="btn btn-secondary">Back to Home</a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+      
+      try {
+        // Parse user data
+        const userData = JSON.parse(userDataString);
+        
+        // Update login link
+        loginLink.textContent = 'Logout';
+        loginLink.href = '#';
+        loginLink.addEventListener('click', function(e) {
+          e.preventDefault();
+          localStorage.removeItem('currentUser');
+          window.location.href = 'loginPage.html';
+        });
+        
+        // Get initial for avatar
+        const userInitial = userData.name ? userData.name.charAt(0).toUpperCase() : 'A';
+        
+        // Format dates
+        const joinDate = userData.createdAt ? new Date(userData.createdAt).toLocaleDateString() : '2025-04-16';
+        const lastLoginDate = userData.lastLogin ? new Date(userData.lastLogin).toLocaleDateString() : '2025-04-16';
+        const lastLoginTime = userData.lastLogin ? new Date(userData.lastLogin).toLocaleTimeString() : '21:19:00';
+        
+        // Generate random membership data for demo
+        const membershipType = 'Premium';
+        const membershipStartDate = '2025-01-15';
+        const membershipEndDate = '2025-07-15';
+        
+        // Calculate days remaining
+        const today = new Date();
+        const endDate = new Date('2025-07-15');
+        const daysRemaining = Math.ceil((endDate - today) / (1000 * 60 * 60 * 24));
+        const totalDays = 180; // 6 months
+        const progressPercentage = 100 - Math.floor((daysRemaining / totalDays) * 100);
+        
+        // Create profile HTML
+        appContainer.innerHTML = `
+          <div class="page-header">
+            <h1 class="page-title">User Profile</h1>
+          </div>
+          
+          <div class="profile-container">
+            <!-- Profile Sidebar -->
+            <div class="profile-sidebar">
+              <div class="profile-avatar">${userInitial}</div>
+              <h2 class="profile-name">${userData.name || 'Administrator'}</h2>
+              <div class="profile-role">${userData.role || 'Administrator'}</div>
+              
+              <div class="profile-stats">
+                <div class="stat-item">
+                  <span class="stat-number">42</span>
+                  <span class="stat-label">Check-ins</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-number">8</span>
+                  <span class="stat-label">Classes</span>
+                </div>
+              </div>
+              
+              <div class="profile-actions">
+                <button class="btn btn-primary btn-block" id="editProfileBtn">
+                  <i class="fas fa-user-edit"></i> Edit Profile
+                </button>
+                <button class="btn btn-secondary btn-block" onclick="window.location.href='index.html'">
+                  <i class="fas fa-home"></i> Home
+                </button>
+                <button class="btn btn-danger btn-block" id="logoutBtn">
+                  <i class="fas fa-sign-out-alt"></i> Log Out
+                </button>
+              </div>
+            </div>
+            
+            <!-- Profile Content -->
+            <div class="profile-content">
+              <!-- Account Information -->
+              <div class="content-card">
+                <div class="card-header">
+                  <h3 class="card-title"><i class="fas fa-user-circle"></i> Account Information</h3>
+                </div>
+                <div class="card-content">
+                  <div class="info-group">
+                    <div class="info-item">
+                      <span class="info-label">Username</span>
+                      <span class="info-value">${userData.username || 'admin'}</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Email</span>
+                      <span class="info-value">${userData.email || 'admin@gladiatorsgym.com'}</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Role</span>
+                      <span class="info-value">${userData.role || 'Administrator'}</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Account Created</span>
+                      <span class="info-value">${joinDate}</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Last Login</span>
+                      <span class="info-value">${lastLoginDate} at ${lastLoginTime}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Membership Information - Only show for regular members, not for admin/staff -->
+              ${userData.role === 'Administrator' || userData.role === 'Staff' ? '' : `
+              <div class="content-card">
+                <div class="card-header">
+                  <h3 class="card-title"><i class="fas fa-id-card"></i> Membership Details</h3>
+                </div>
+                <div class="card-content">
+                  <div class="membership-info">
+                    <div class="membership-badge">${membershipType}</div>
+                    <div class="membership-details">
+                      <h3>Premium Membership</h3>
+                      <p>Valid from ${membershipStartDate} to ${membershipEndDate}</p>
+                      <div class="progress-container">
+                        <div class="progress-label">
+                          <span>Progress</span>
+                          <span>${progressPercentage}%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                          <div class="progress-bar" style="width: ${progressPercentage}%"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="info-group">
+                    <div class="info-item">
+                      <span class="info-label">Membership ID</span>
+                      <span class="info-value">GYM-2025-1234</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Status</span>
+                      <span class="info-value">Active</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Duration</span>
+                      <span class="info-value">6 Months</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Renewal Date</span>
+                      <span class="info-value">${membershipEndDate}</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Days Remaining</span>
+                      <span class="info-value">${daysRemaining} days</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              `}
+              
+              <!-- Recent Activity -->
+              <div class="content-card">
+                <div class="card-header">
+                  <h3 class="card-title"><i class="fas fa-history"></i> Recent Activity</h3>
+                </div>
+                <div class="card-content">
+                  <div class="activity-item">
+                    <div class="activity-icon">
+                      <i class="fas fa-sign-in-alt"></i>
+                    </div>
+                    <div class="activity-details">
+                      <div class="activity-title">Logged in to the system</div>
+                      <div class="activity-time">Today, ${lastLoginTime}</div>
+                    </div>
+                  </div>
+                  <div class="activity-item">
+                    <div class="activity-icon">
+                      <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <div class="activity-details">
+                      <div class="activity-title">Checked in to the gym</div>
+                      <div class="activity-time">Yesterday, 18:30</div>
+                    </div>
+                  </div>
+                  <div class="activity-item">
+                    <div class="activity-icon">
+                      <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="activity-details">
+                      <div class="activity-title">Booked a CrossFit class</div>
+                      <div class="activity-time">2025-04-14, 15:45</div>
+                    </div>
+                  </div>
+                  <div class="activity-item">
+                    <div class="activity-icon">
+                      <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div class="activity-details">
+                      <div class="activity-title">Renewed Premium membership</div>
+                      <div class="activity-time">2025-01-15, 10:20</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Security Settings -->
+              <div class="content-card">
+                <div class="card-header">
+                  <h3 class="card-title"><i class="fas fa-shield-alt"></i> Security Settings</h3>
+                </div>
+                <div class="card-content">
+                  <div class="info-group">
+                    <div class="info-item">
+                      <span class="info-label">Password</span>
+                      <span class="info-value">••••••••</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Last Password Change</span>
+                      <span class="info-value">N/A</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="info-label">Two-Factor Authentication</span>
+                      <span class="info-value">Not Enabled</span>
+                    </div>
+                  </div>
+                  <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-secondary" id="changePasswordBtn">
+                      <i class="fas fa-key"></i> Change Password
+                    </button>
+                    <button class="btn btn-secondary" id="enable2FABtn">
+                      <i class="fas fa-lock"></i> Enable 2FA
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        
+        // Add event listeners
+        document.getElementById('editProfileBtn').addEventListener('click', function() {
+          alert('Profile editing feature will be available soon!');
+        });
+        
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+          localStorage.removeItem('currentUser');
+          window.location.href = 'loginPage.html';
+        });
+        
+        document.getElementById('changePasswordBtn').addEventListener('click', function() {
+          alert('Password change feature will be available soon!');
+        });
+        
+        document.getElementById('enable2FABtn').addEventListener('click', function() {
+          alert('Two-factor authentication will be available soon!');
+        });
+        
+      } catch (e) {
+        console.error('Error parsing user data:', e);
+        appContainer.innerHTML = `
+          <div class="not-logged-in">
+            <h2>Error Loading Profile</h2>
+            <p>There was an error loading your profile information. Please try logging in again.</p>
+            <div class="profile-actions">
+              <a href="loginPage.html" class="btn btn-primary">Log In Again</a>
+              <a href="index.html" class="btn btn-secondary">Back to Home</a>
+            </div>
+          </div>
+        `;
+      }
+    });
+  </script>
+</body>
+</html> 

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gladiators Gym Management System</title>
+  <script>
+    // Check if database is set up
+    const databaseSetup = localStorage.getItem('databaseSetup');
+    if (!databaseSetup) {
+      // Ask user if they want to set up the database
+      if (confirm("Would you like to set up the database with sample data? This is recommended for first-time users.")) {
+        window.location.href = "setup_database.php";
+      } else {
+        // Redirect to login page
+        window.location.href = "loginPage.html";
+      }
+    } else {
+      // Redirect to dashboard immediately
+      window.location.href = "loginPage.html";
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #121212;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+    
+    .container {
+      max-width: 800px;
+      padding: 2rem;
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      margin: 2rem;
+    }
+    
+    h1 {
+      color: #FF8C00;
+      margin-bottom: 1rem;
+    }
+    
+    p {
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      background-color: #FF8C00;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: 500;
+      margin: 0 10px 10px;
+      transition: background-color 0.3s;
+    }
+    
+    .btn:hover {
+      background-color: #e67e00;
+    }
+    
+    .btn.secondary {
+      background-color: transparent;
+      border: 1px solid #FF8C00;
+      color: #FF8C00;
+    }
+    
+    .btn.secondary:hover {
+      background-color: rgba(255, 140, 0, 0.1);
+    }
+    
+    .logo {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    
+    .links {
+      margin-top: 3rem;
+      font-size: 0.9rem;
+    }
+    
+    .links a {
+      color: #FF8C00;
+      text-decoration: none;
+    }
+    
+    .links a:hover {
+      text-decoration: underline;
+    }
+    
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 1rem 0;
+    }
+    
+    .divider {
+      width: 100%;
+      border-top: 1px solid rgba(255, 140, 0, 0.2);
+      margin: 2rem 0;
+    }
+    
+    h2 {
+      color: #FF8C00;
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">💪 Gladiators</div>
+    <h1>Gym Management System</h1>
+    <p>Welcome to the Gladiators Gym Management System. This application helps you manage members, staff, equipment, and more for your gym.</p>
+    
+    <div class="button-group">
+      <a href="loginPage.html" class="btn">Login to Dashboard</a>
+      <a href="setup/setup.php" class="btn secondary">Setup Database</a>
+    </div>
+    
+    <div class="divider"></div>
+    
+    <h2>Quick Access</h2>
+    <div class="button-group">
+      <a href="trainers.html" class="btn">Trainers</a>
+      <a href="equipment.html" class="btn">Equipment</a>
+      <a href="manageMembers.html" class="btn">Members</a>
+      <a href="schedules.html" class="btn">Classes</a>
+      <a href="staff.html" class="btn">Staff</a>
+    </div>
+    
+    <div class="links">
+      <p>Need help? <a href="mailto:support@gladiatorsgym.com">Contact Support</a></p>
+    </div>
+  </div>
+</body>
+</html> 
